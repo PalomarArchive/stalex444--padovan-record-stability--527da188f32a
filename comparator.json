@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PadovanStability.scales",
+    "PadovanStability.nearest",
+    "PadovanStability.finite_horizon",
+    "PadovanStability.infinite_horizon",
+    "PadovanStability.prefix_attainment",
+    "PadovanStability.prefix_thresholds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

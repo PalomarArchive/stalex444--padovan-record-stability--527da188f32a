@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Exact separation and sharp disturbance thresholds for Padovan prefixes"
+  description: >-
+    Let r and z be the real and a nonreal root of X^3 - X - 1 and put
+    a = |z| = 1/sqrt(r). If r^k <= H < r^(k+1), k an integer, the
+    shortest complex readings of nonzero elements of Z[r] with absolute
+    real reading at most H are precisely z^k and -z^k. In the recurrence
+    w(n+1) = z w(n) + e(n), with |e(n)| <= epsilon, strict nearest-point
+    decoding from zero is guaranteed through tick N exactly when
+    epsilon times the sum of a^i for 0 <= i < N is less than a^k/2.
+    From all starts strictly inside the disk of that radius, perpetual
+    correctness is equivalent to epsilon <= (1-a)a^k/2. For H >= 1
+    both tests remain exact for prefix pairs of the Padovan substitution.
+    The extremal pair occurs by stage floor(k/3)+2 of the nested stages
+    formed by every third iterate, and strict failure is attainable
+    above the perpetual threshold.
+  authors: ["Stephanie Alexander"]
+  responsible_maintainers: ["Stephanie Alexander"]
+  license: "MIT"
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11R06", "37B10"]
+sources:
+  - title: "Sharp arithmetic separation in chiral Padovan histories"
+    authors: ["Stephanie Alexander"]
+    id: "https://github.com/stalex444/chiral-padovan-histories/tree/14711e6cffdc74669d15f808d4aec8cbb373d71f"
+    type: "other"
+    relationship: "adapts"
+    location: "PdtCommitment, PdtPadovanClock, PdtPadovanStream and PdtPadovanSeparation"
+    note: >-
+      Extends the norm bound and every-third-power prefix witnesses
+      to exact all-width minima and noisy comparisons. Both endpoints
+      may be nonempty prefixes. Source reuse is listed in ORIGINS.md.
+  - title: "Pisot contraction and the stability of a record"
+    authors: ["Stephanie Alexander"]
+    type: "other"
+    relationship: "adapts"
+    location: "Unpublished PDT working package, 16 December 2026, Record.lean and Witness.lean"
+    note: >-
+      AI-assisted precursor in this project. The power-window argument
+      and aligned error example are extended here. All dependencies
+      required for checking are included or pinned.
+  - title: "Diffraction of a model set with complex windows"
+    authors: ["Michael Baake", "Uwe Grimm"]
+    type: "paper"
+    id: "arXiv:1904.08285"
+    relationship: "background"
+    location: "Opening construction of the substitution and its embeddings"
+    note: "Context for the substitution, weights and the complex embedding."
+  - title: "Spectral properties of cubic complex Pisot units"
+    authors: ["Tomáš Hejda", "Edita Pelantová"]
+    type: "paper"
+    id: "arXiv:1312.0653"
+    relationship: "background"
+    location: "Theorem 1.2 and sections 4 through 6"
+    note: "Comparison with the exact spacing of a complex Tribonacci digit spectrum."
+  - title: "On the Relationship between Interval Observers and Invariant Sets in Fault Detection"
+    authors: ["Feng Xu", "Florin Stoican", "Vicenç Puig", "Carlos Ocampo-Martinez", "Sorin Olaru"]
+    type: "paper"
+    id: "https://www.iri.upc.edu/files/scidoc/1481-On-the-Relationship-between-Interval-Observers-and-Invariant-Sets-in-Fault-Detection.pdf"
+    relationship: "background"
+    location: "Definition 2.4"
+    note: "Context for invariance under additive disturbances."
+related_formalizations:
+  - id: "https://github.com/stalex444/chiral-padovan-histories/tree/14711e6cffdc74669d15f808d4aec8cbb373d71f"
+    relationship: "adapts"
+    note: "Cubic irreducibility, norm and substitution infrastructure. The new proofs use the current module system."
+  - id: "https://github.com/stalex444/pdt-inflation-model-set-dimension/tree/c41d9d29f9c86fb0f849df79b03e713d3405a5eb"
+    relationship: "builds-on"
+    note: "Cubic root existence construction from InflationDimension/Instances.lean."
+  - id: "Pisot_Record_Stability_Proof.zip (private working archive, SHA256 ba4d6854b6ac68daf915762a28ac57d4d08fe572d5722fc8880b840cbe884aeb)"
+    relationship: "adapts"
+    note: "Earlier power-width proof. No private source is needed to build this submission."
+status:
+  scope: >-
+    Six compared theorems, with one deliberate placeholder each in the
+    standalone Challenge. The proof development is complete. The lattice
+    thresholds cover all H > 0 and the prefix thresholds cover H >= 1.
+    The inputs are arbitrary bounded complex disturbances relative to
+    a reference. No probability law or physical realization is inferred.
+    The numerical checks are outside the compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      models: ["OpenAI GPT-6"]
+      tool_setup: >-
+        Adapted the earlier Lean sources, derived the interval exclusion
+        argument, prefix realization and finite and infinite tests,
+        developed the Lean proofs, wrote the checks and exposition,
+        and ran local builds and kernel comparisons.
+      prompting_notes: >-
+        The investigator proposed relating the Pisot property to
+        stability and directed attention to earlier Palomar entries.
+        Full development of the disturbance model and formal arguments
+        was AI-assisted. See ORIGINS.md for provenance.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "Local macOS environment"
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Local mechanical verification and authoring checks only. No separate mathematical or editorial review is claimed."
+alignment:
+  namespace: "PadovanStability"
+  statements:
+    - {source: "README, theorem 1", lean: "PadovanStability.scales", module: "Solution", status: "proved"}
+    - {source: "README, theorem 2", lean: "PadovanStability.nearest", module: "Solution", status: "proved"}
+    - {source: "README, theorem 3", lean: "PadovanStability.finite_horizon", module: "Solution", status: "proved"}
+    - {source: "README, theorem 4", lean: "PadovanStability.infinite_horizon", module: "Solution", status: "proved"}
+    - {source: "README, theorem 5", lean: "PadovanStability.prefix_attainment", module: "Solution", status: "proved"}
+    - {source: "README, theorem 6", lean: "PadovanStability.prefix_thresholds", module: "Solution", status: "proved"}
