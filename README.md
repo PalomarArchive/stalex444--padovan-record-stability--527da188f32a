@@ -10,7 +10,7 @@ This determines how much error can enter at every iteration while preserving a u
 
 Write $r$ for the plastic number, $z$ for either nonreal root of the same cubic $X^3-X-1$, and $a=|z|=r^{-1/2}$. For $p=(p_0,p_1,p_2)\in\mathbb Z^3$, put $p(t)=p_0+p_1t+p_2t^2$. The integer norm inequality gives $|p(z)|\ge H^{-1/2}$ for a nonzero displacement with $|p(r)|\le H$.
 
-At $H=2$ this lower bound is approximately $0.70711$. The actual minimum is $r^{-1}\approx0.75488$. A per-step disturbance of $0.048$ lies above the sufficient limit obtained from the continuous bound and below the true limit $0.049506\ldots$. At $H=r^3=2.324717\ldots$ a new competitor becomes eligible and the true limit falls to $0.043013\ldots$. The same disturbance can then cause a strict error.
+At $H=2$ this lower bound is approximately $0.70711$. The actual minimum is $r^{-1}\approx0.75488$. A per-step disturbance of $0.048$ lies above the sufficient limit obtained from the continuous bound and below the exact threshold, approximately $0.049506$. At $H=r^3=2.324717\ldots$ a new competitor becomes eligible and the threshold falls to approximately $0.043013$. The same disturbance can then cause a strict error.
 
 Two points make this a question for researchers in the geometry of numbers and symbolic dynamics. The field norm alone leaves the intervening widths undetermined. Also, a closest vector in an ambient lattice can be absent from a restricted set of prefix differences. The signed unit classification and the explicit substitution factors settle both issues for this cubic.
 
@@ -71,7 +71,7 @@ w_n=\left(\varepsilon\sum_{i=0}^{n-1}a^i\right)u^n u^{-N}u^k.
 $$
 Each input has modulus $\varepsilon$. At tick $N$ the distance to $z^k$ is the absolute difference of the two radii. Reaching the midpoint is already enough to defeat strict decoding.
 
-For the infinite horizon, $aR+\varepsilon\le R$ preserves the **open** disk because $a>0$. When this inequality fails, the limiting maximal radius $\varepsilon/(1-a)$ exceeds $R$. A finite sum then exceeds it strictly. The aligned path gives a strict error. See [Noise.lean](Padovan/Noise.lean).
+For the infinite horizon, $aR+\varepsilon\le R$ preserves the **open** disk because $a>0$. When this inequality fails, the limiting maximal radius $\varepsilon/(1-a)$ exceeds $R$. Consequently, $\varepsilon\sum_{i=0}^{N-1}a^i>R$ for some finite $N$. The aligned path gives a strict error. See [Noise.lean](Padovan/Noise.lean).
 
 ### Why the extremizers occur in the word
 
